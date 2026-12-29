@@ -107,7 +107,7 @@
         <!--suppress UnresolvedMavenProperty -->
         <logback-test-config>${maven.multiModuleProjectDirectory}/logback-test.xml</logback-test-config>
         <logback-version>1.5.12</logback-version>
-        <lombok-version>1.18.34</lombok-version>
+        <lombok-version>1.18.48</lombok-version>
 
         <!-- Pax exam dependencies -->
         <karaf-version>4.4.7</karaf-version>
@@ -132,7 +132,7 @@
         <sonar.java.coveragePlugin>jacoco</sonar.java.coveragePlugin>
         <sonar.language>java</sonar.language>
         <sonar.java.source>${java.version}</sonar.java.source>
-        <jacoco.version>0.8.12</jacoco.version>
+        <jacoco.version>0.8.16</jacoco.version>
 
         <judo-cli-api-version>1.0.0.20261229_014623_6b3652aa_develop</judo-cli-api-version>
     </properties>
@@ -314,6 +314,9 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
                     <version>3.10.1</version>
+                    <configuration>
+                        <proc>full</proc>
+                    </configuration>
                 </plugin>
 
                 <plugin>
