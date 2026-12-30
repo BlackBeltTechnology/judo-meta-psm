@@ -4,4 +4,4 @@ Apache Karaf feature repository descriptors for OSGi integration test runtime pr
 
 | File | Purpose |
 | --- | --- |
-| `test-features.xml` | Declares Karaf test feature repository `judo-TEST`. Provisions CXF, Epsilon, OSGi utils, EMF, and dependency bundles for OSGi integration test executions. |
+| `test-features.xml` | Declares Karaf test feature repository `judo-TEST`. Provisions Epsilon, OSGi utils, EMF, and dependency bundles for OSGi integration test executions. |
