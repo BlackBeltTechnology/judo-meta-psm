@@ -120,9 +120,9 @@ public class PsmGenerator {
     private static GeneratorResult<ActorType> executeInCacheScope(PsmModel psmModel, GeneratorParameter<ActorType> parameter, Logger log) throws InterruptedException, ExecutionException {
         GeneratorResult<ActorType> result = GeneratorResult.<ActorType>generatorResult().build();
 
-        PsmModelResourceSupport modelResourceSupport = PsmModelResourceSupport.psmModelResourceSupportBuilder()
-                .resourceSet(psmModel.getResourceSet())
-                .build();
+        // the model's own resource support: building another one replaces the URI settings of the resource set, which
+        // the transformations of the YAML pipeline use at the same time (JNG-6462)
+        PsmModelResourceSupport modelResourceSupport = psmModel.getPsmModelResourceSupport();
 
         modelResourceSupport.getStreamOfPsmAccesspointActorType().forEach(
                 app -> result.getGeneratedByDiscriminator().put(app, ConcurrentHashMap.newKeySet()));
@@ -282,9 +282,7 @@ public class PsmGenerator {
 
         GeneratorParameter<ActorType> genericParams = mapPsmParameters(parameter);
 
-        PsmModelResourceSupport modelResourceSupport = PsmModelResourceSupport.psmModelResourceSupportBuilder()
-                .resourceSet(parameter.psmModel.getResourceSet())
-                .build();
+        PsmModelResourceSupport modelResourceSupport = parameter.psmModel.getPsmModelResourceSupport();
 
         Set<ActorType> applications = modelResourceSupport
                 .getStreamOfPsmAccesspointActorType()
@@ -302,9 +300,7 @@ public class PsmGenerator {
 
         GeneratorParameter<ActorType> genericParams = mapPsmParameters(parameter);
 
-        PsmModelResourceSupport modelResourceSupport = PsmModelResourceSupport.psmModelResourceSupportBuilder()
-                .resourceSet(parameter.psmModel.getResourceSet())
-                .build();
+        PsmModelResourceSupport modelResourceSupport = parameter.psmModel.getPsmModelResourceSupport();
 
         Set<ActorType> applications = modelResourceSupport
                 .getStreamOfPsmAccesspointActorType()
@@ -322,9 +318,7 @@ public class PsmGenerator {
 
         GeneratorParameter<ActorType> genericParams = mapPsmParameters(parameter);
 
-        PsmModelResourceSupport modelResourceSupport = PsmModelResourceSupport.psmModelResourceSupportBuilder()
-                .resourceSet(parameter.psmModel.getResourceSet())
-                .build();
+        PsmModelResourceSupport modelResourceSupport = parameter.psmModel.getPsmModelResourceSupport();
 
         Set<ActorType> applications = modelResourceSupport
                 .getStreamOfPsmAccesspointActorType()
@@ -352,9 +346,7 @@ public class PsmGenerator {
 
         GeneratorParameter<ActorType> genericParams = mapPsmParameters(parameter);
 
-        PsmModelResourceSupport modelResourceSupport = PsmModelResourceSupport.psmModelResourceSupportBuilder()
-                .resourceSet(parameter.psmModel.getResourceSet())
-                .build();
+        PsmModelResourceSupport modelResourceSupport = parameter.psmModel.getPsmModelResourceSupport();
 
         Set<ActorType> applications = modelResourceSupport
                 .getStreamOfPsmAccesspointActorType()
